@@ -86,7 +86,7 @@ python3 tools/verify_ips.py patches/Battle_Tycoon_SFX_ZH-TW_v1.7.ips "Battle_Tyc
 | `0x0000D007` | 1 B | 指標修正 |
 | `0x0000D03C` | 1 B | 指標修正 |
 | `0x0000FFDC` | 4 B | 指向該版本文字資料區的指標（三版本此處不同） |
-| `0x00300004` | 731 B | 字串索引表：182 × LE32 偏移（相對 `0x300000`） |
+| `0x00300004` | 731 B | 182 個 LE32 遞增值（語意待確認，見技術分析） |
 | `0x00301000` | 91 B | 字元 / 索引資料 |
 | `0x00302000` | ~51–55 KB | 字型 sheet 1（6-byte header `46 00 40 00 00 00`） |
 | `0x00310000` | ~60–65 KB | 字型 sheet 2 |
@@ -98,6 +98,29 @@ python3 tools/verify_ips.py patches/Battle_Tycoon_SFX_ZH-TW_v1.7.ips "Battle_Tyc
 這與其他同類 SNES 漢化補丁的處理方式一致。
 
 ---
+
+## 一鍵補丁工具 / One-click patcher
+
+**`BattleTycoonZH.exe`** — 內嵌全部三個補丁，玩家只需要原版 ROM：
+
+1. 揀語言（繁中 / 簡中 / 香港中文）
+2. 揀原版 ROM
+3. 按「套用補丁並輸出 ROM」
+
+工具會自動處理兩件麻煩事：
+
+- **擴容**：3 MiB dump 自動補到 4 MiB（`0x00` / `0xFF` 兩種填充都會試）。
+- **驗證**：每個補丁都內建翻譯者算好的 **SNES header checksum**（`0xFFDE`）。
+  工具會比對 checksum —— 對得上代表你嘅 base ROM 正是翻譯所基於的那一份，
+  對不上則會提示可能係另一版本。
+
+下載：Releases → `BattleTycoonZH.exe`（64 位）或 `BattleTycoonZH32.exe`（32 位）。
+
+命令列用法：
+```sh
+BattleTycoonZH.exe game.sfc out.sfc --lang=tw    # tw | cn | hk
+BattleTycoonZH.exe --selftest
+```
 
 ## 翻譯狀態 / Translation status
 
@@ -120,6 +143,8 @@ python3 tools/verify_ips.py patches/Battle_Tycoon_SFX_ZH-TW_v1.7.ips "Battle_Tyc
 | `tools/apply_ips.py` | 純 Python IPS 套用器（無外部相依） |
 | `tools/verify_ips.py` | 逐 record 覆核補丁是否完整落地 |
 | `tools/pad_rom.py` | 把較短的 dump 補成 4 MiB |
+| `src/patcher.c` | Windows 一鍵補丁工具原始碼 |
+| `scripts/gen_patch_data.py` | 由 `patches/*.ips` 生成 `src/patch_data.h` |
 
 ## 相關資源 / Related
 

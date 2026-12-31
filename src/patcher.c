@@ -310,13 +310,21 @@ static int patch_work(const unsigned char *patchData, unsigned long patchLen,
         return 0;
     }
 
-    /* The expected checksum is the one the patch itself installs. */
+    /*
+     * The expected checksum is the one the PATCH installs (the IPS record at
+     * 0xFFDC carries the header checksum + its complement of the translated
+     * image the patch was built against). Reading it from the base ROM would
+     * be wrong: that is the original Japanese image's checksum.
+     */
     unsigned short expected = 0, compl = 0;
     int haveExpected = 0;
-    if (romLen >= HDR_COMPL_OFF + 4) {
-        compl    = (unsigned short)(((unsigned short)rom[HDR_COMPL_OFF] << 8) | rom[HDR_COMPL_OFF + 1]);
-        expected = (unsigned short)(((unsigned short)rom[HDR_CHECKSUM_OFF] << 8) | rom[HDR_CHECKSUM_OFF + 1]);
-        haveExpected = 1;
+    for (int i = 0; i < ip.count; i++) {
+        if (ip.recs[i].offset == HDR_COMPL_OFF && ip.recs[i].size >= 4) {
+            compl    = (unsigned short)(((unsigned short)ip.recs[i].data[0] << 8) | ip.recs[i].data[1]);
+            expected = (unsigned short)(((unsigned short)ip.recs[i].data[2] << 8) | ip.recs[i].data[3]);
+            haveExpected = 1;
+            break;
+        }
     }
 
     unsigned char *bestRom = NULL;
