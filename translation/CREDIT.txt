@@ -1,0 +1,16 @@
+CREDITS / 製作名單
+====================
+
+Translation / 翻譯
+  AshleyYan2011  — 繁體中文 (ZH-TW) v1.7 / 简体中文 (ZH-CN) v1.0 / 香港中文 (ZH-HK) v1.0
+
+Tools / 工具
+  apply_ips.py, verify_ips.py, pad_rom.py — written for this project.
+
+Original game / 原版遊戲
+  Battle Tycoon: Flash Hiders SFX (バトルタイクーン フラッシュハイダーズ SFX)
+  (c) 1995 Right Stuff Corp. / ライトスタッフ
+  Released 1995-05-19 for the Super Famicom.
+
+This project is an unofficial fan translation and is not affiliated with or
+endorsed by Right Stuff Corp. No game data is included in this repository.

@@ -1,0 +1,27 @@
+# ROM images — NEVER commit (copyright)
+*.sfc
+*.smc
+*.fig
+*.bin
+*.nes
+*.gb
+*.gba
+*.iso
+*.zip
+*.7z
+*.rar
+
+# Patched ROMs and scratch output
+*_patched*
+*.ips-applied
+build/
+rom/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editors / OS
+.DS_Store
+*.swp
